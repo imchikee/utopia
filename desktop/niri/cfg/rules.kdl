@@ -49,6 +49,31 @@
         open-fullscreen true
     }
 
+    // Keep Feishu meeting toolbars and overlays floating at their native size
+    // instead of letting Niri stretch them into half-screen tiled columns.
+    window-rule {
+        match app-id=r#"^Meeting$"#
+        open-floating true
+        default-floating-position x=0 y=-12 relative-to="top"
+    }
+
+    // Place the hover control bar just below the top status pill instead of
+    // letting Niri spawn it in the center of the screen on every hover.
+    window-rule {
+        match app-id=r#"^Meeting$"# title=r#"^飞书会议$"#
+        default-floating-position x=0 y=24 relative-to="top"
+    }
+
+    // Float anonymous XWayland notification toasts (no app-id and no title),
+    // such as Feishu's temporary "参会者现在可以看到你的共享" banner.
+    window-rule {
+        exclude app-id=r#".+"#
+        exclude title=r#".+"#
+        open-floating true
+        open-focused false
+        default-floating-position x=0 y=32 relative-to="top"
+    }
+
     layer-rule {
         match namespace="^noctalia-wallpaper"
         place-within-backdrop true
