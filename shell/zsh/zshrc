@@ -163,12 +163,3 @@ function y() {
 }
 
 export EDITOR=nvim
-
-function 滚() {
-  sysup
-}
-
-function 灵感() {
-  local utopia_root="${UTOPIA_ROOT:-$HOME/utopia}"
-  "$utopia_root/scripts/capture-idea" "$@"
-}
