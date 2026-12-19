@@ -4,10 +4,11 @@ Profiles and the artifact catalog are the first machine-readable description of
 how Utopia composes a workstation. They are currently read-only planning inputs
 and do not deploy files or change the running system.
 
-Resolve either current host model with:
+Resolve a host model with:
 
 ```sh
 python -m utopia profile arch-laptop
+python -m utopia profile arch-wsl
 python -m utopia profile cachyos-desktop --json
 python -m utopia plan cachyos-desktop fcitx-wallpaper-theme
 ```
@@ -25,6 +26,20 @@ with status 1 when drift is present and status 2 for an invalid plan or invalid
 home root. `--home` may point at a temporary fixture or another mounted home for
 inspection; the report does not include its absolute path and does not follow
 symbolic links.
+
+## Arch on WSL
+
+Use a regular user and a Linux-native checkout at `~/utopia`. Initialize
+`editor/nvim` at its pinned commit. The WSL profile reuses the Zsh, Zim,
+Starship, Neovim and bottom sources without desktop or hardware overlays.
+Proxy variables belong in the user's local `~/.zshenv` when needed. Keep
+Git credentials, SSH keys and the Windows terminal font outside the profile.
+
+Run `python -m utopia audit arch-wsl` before and after deployment. Copy
+files only after backing up existing destinations. Use a separate Git clone
+at `~/.config/nvim` checked out at the submodule commit. First startup of
+Zim and Neovim needs network access. Validate Zsh before changing the login
+shell. The profile does not change the WSL default user.
 
 ## Model
 

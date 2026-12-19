@@ -248,3 +248,63 @@ state = "managed"
 capture = true
 deploy = true
 validators = []
+
+[[artifacts]]
+id = "shell.wsl-zshrc"
+layer = "workstation.wsl"
+domain = "shell"
+source = "shell/zsh/zshrc"
+destination = ".zshrc"
+kind = "file"
+state = "managed"
+capture = false
+deploy = true
+validators = ["zsh-syntax"]
+
+[[artifacts]]
+id = "shell.wsl-zimrc"
+layer = "workstation.wsl"
+domain = "shell"
+source = "shell/zsh/zimrc"
+destination = ".zimrc"
+kind = "file"
+state = "managed"
+capture = false
+deploy = true
+validators = ["zsh-syntax"]
+
+[[artifacts]]
+id = "shell.wsl-starship"
+layer = "workstation.wsl"
+domain = "shell"
+source = "shell/starship/starship.toml"
+destination = ".config/starship.toml"
+kind = "file"
+state = "managed"
+capture = false
+deploy = true
+validators = []
+
+[[artifacts]]
+id = "editor.wsl-nvim"
+layer = "workstation.wsl"
+domain = "editor"
+source = "editor/nvim"
+destination = ".config/nvim"
+kind = "gitlink"
+state = "managed"
+capture = false
+deploy = true
+validators = ["nvim-headless"]
+
+[[artifacts]]
+id = "monitoring.wsl-bottom"
+layer = "workstation.wsl"
+domain = "monitoring"
+source = ".config/bottom"
+destination = ".config/bottom"
+kind = "tree"
+state = "managed"
+capture = false
+deploy = true
+validators = []

@@ -1,0 +1,17 @@
+schema_version = 1
+
+[layer]
+id = "workstation.wsl"
+kind = "workstation"
+description = "Command-line development without Linux desktop services."
+overrides = []
+
+[values.workstation]
+editor = "nvim"
+shell = "zsh"
+terminal = "windows-host"
+
+[values.packages]
+required = ["bottom", "curl", "eza", "fastfetch", "fd", "gcc", "git", "lazygit", "make", "neovim", "python", "ripgrep", "starship", "unzip", "yazi", "zoxide", "zsh"]
+optional = ["github-cli", "nodejs", "npm", "openssh"]
+disabled = []

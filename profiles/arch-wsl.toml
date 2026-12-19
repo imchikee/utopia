@@ -1,0 +1,6 @@
+schema_version = 1
+
+[profile]
+id = "arch-wsl"
+description = "Arch Linux on WSL with a Windows-hosted terminal."
+layers = ["system.arch", "workstation.wsl", "host.arch-wsl"]

@@ -1,0 +1,10 @@
+schema_version = 1
+
+[layer]
+id = "host.arch-wsl"
+kind = "host"
+description = "Keep proxy settings, Git credentials and SSH identities local."
+overrides = []
+
+[values.host]
+id = "arch-wsl"
