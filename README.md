@@ -53,12 +53,13 @@ controls, and one “Set wallpaper” action. Online selections join the same lo
 library before they are applied; search, ranking period, categories, purity,
 resolution, and pagination remain visible user choices.
 
-Changing the wallpaper drives the rest of the desktop:
+Changing the wallpaper drives the following outputs:
 
 ```text
 local library ─┐
                ├─ Wallpaper Center → Noctalia Material palette ─┬─ Niri focus
 Wallhaven ─────┘                                                ├─ Kitty colors
+                                                               ├─ Utopia palette.json
                                                                ├─ Starship prompt
                                                                └─ Fcitx panel (opt-in)
 ```
@@ -72,9 +73,10 @@ normal Noctalia template hooks.
 
 The declared configuration, semantic role mapping, plugin implementation, and
 regression tests are versioned. Downloaded wallpapers, thumbnails, generated
-palettes, and Noctalia runtime state stay outside Git. This slice is deployed
-and validated on `cachyos-desktop`; adoption on another host still requires an
-explicit host review.
+palettes, and Noctalia runtime state stay outside Git. The existing desktop
+adapters retain their native templates. The new
+[shared JSON palette](desktop/theme/README.md#shared-runtime-palette) has been
+verified with standalone Neovim on `arch-laptop` only.
 
 Implementation details live in the
 [`Wallpaper Center` documentation](desktop/noctalia/plugins/utopia-wallpaper/README.md),

@@ -1,4 +1,41 @@
-# Dynamic palette evaluation
+# Dynamic palette
+
+## Shared runtime palette
+
+The [Noctalia configuration](../../.config/noctalia/visuals.toml) registers
+`utopia-palette` alongside the application templates. Each theme render writes
+`$XDG_CACHE_HOME/utopia/palette.json` (default `~/.cache/utopia/palette.json`).
+The [template](../../.config/noctalia/templates/utopia/palette.json) reads the
+active Material roles directly. No application needs to run first. Existing
+adapters keep their native outputs and refresh hooks.
+
+[Version 1](../../schemas/palette.schema.json) contains an integer
+`schema_version` and a `colors` object of opaque sRGB `#RRGGBB` strings.
+
+| Roles | Use |
+| --- | --- |
+| `bg`, `fg`, `muted` | Base canvas, body text and subdued text |
+| `surface`, `surface_high`, `border` | Raised panels, higher panels and separators |
+| `primary`, `secondary`, `accent`, `tertiary`, `error` | Focus, supporting controls, primary-derived emphasis, occasional contrast and errors |
+| Corresponding `on_*` roles | Text on each of those five fills |
+
+An editor can read `bg`, `fg`, `muted`, `primary`, `on_primary` and `tertiary`
+directly. Ignore extra fields. Keep a static fallback for absent or malformed
+data, unknown versions, missing required roles and unsuitable contrast. The
+active variant can be light. Dark-only consumers should retain their own
+readability checks and re-read the file on change.
+
+To preview one render without running application hooks, use a fresh directory
+and a local PNG:
+
+```sh
+preview=$(mktemp -d)
+noctalia theme "$image" --scheme m3-content --dark --default-mode dark \
+  --render ".config/noctalia/templates/utopia/palette.json:$preview/palette.json"
+python -m json.tool "$preview/palette.json"
+```
+
+## Offline palette evaluation
 
 This directory evaluates wallpaper-driven color policy without changing a live
 desktop. It is deliberately separate from Noctalia's deployed configuration.

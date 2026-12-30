@@ -104,6 +104,7 @@ class ArtifactResolutionTest(unittest.TestCase):
                 "utopia-fcitx5",
                 "utopia-kitty",
                 "utopia-niri",
+                "utopia-palette",
                 "utopia-starship",
             },
         )
@@ -272,6 +273,34 @@ class ArtifactResolutionTest(unittest.TestCase):
             "color5 {{colors.tertiary.default.hex}}", kitty_template
         )
         self.assertNotIn("terminal_normal_blue", kitty_template)
+
+    def test_shared_palette_exports_semantic_roles(self) -> None:
+        root = profiles.REPO_ROOT
+        config = root / ".config/noctalia"
+        visuals = tomllib.loads((config / "visuals.toml").read_text())
+        adapter = visuals["theme"]["templates"]["user"]["utopia-palette"]
+        self.assertEqual(adapter["output_path"], "$XDG_CACHE_HOME/utopia/palette.json")
+        self.assertNotIn("post_hook", adapter)
+        palette = json.loads((config / adapter["input_path"]).read_text())
+        schema = json.loads((root / "schemas/palette.schema.json").read_text())
+        self.assertEqual(palette["schema_version"], 1)
+        self.assertEqual(schema["properties"]["schema_version"]["const"], 1)
+        required = schema["properties"]["colors"]["required"]
+        self.assertEqual(set(palette["colors"]), set(required))
+
+        sources = {
+            "bg": "surface", "fg": "on_surface", "muted": "outline",
+            "surface": "surface_container", "surface_high": "surface_container_high",
+            "border": "outline_variant", "accent": "primary_fixed_dim",
+            "on_accent": "on_primary_fixed",
+        }
+        for role in ("primary", "secondary", "tertiary", "error"):
+            sources[role] = role
+            sources["on_" + role] = "on_" + role
+        self.assertEqual(palette["colors"], {
+            role: "{{colors." + source + ".default.hex}}"
+            for role, source in sources.items()
+        })
 
     def test_starship_apply_hook_replaces_only_marked_block(self) -> None:
         hook = (

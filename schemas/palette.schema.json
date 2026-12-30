@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://utopia.local/schemas/palette.schema.json",
+  "title": "Utopia semantic palette",
+  "type": "object",
+  "required": ["schema_version", "colors"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "colors": {
+      "type": "object",
+      "required": [
+        "bg", "fg", "muted", "surface", "surface_high", "border",
+        "primary", "on_primary", "secondary", "on_secondary",
+        "accent", "on_accent", "tertiary", "on_tertiary", "error", "on_error"
+      ],
+      "additionalProperties": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+    }
+  }
+}
