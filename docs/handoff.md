@@ -874,10 +874,13 @@ deferred while this slice is active.
    separate, reviewed adapters.
 2. **Choose the next core visual adapter deliberately.** GTK/Qt dynamic
    integration is deferred behind the stable system fallback; do not reopen it
-   for symmetry. Neovim remains on its static Tokyo Night Moon theme. If the
-   next slice targets Neovim or another core consumer, verify package and
-   upstream provenance, preserve a static fallback, and validate it on the
-   laptop before considering desktop deployment.
+   for symmetry. The pinned Neovim submodule still uses Tokyo Night Moon.
+   On 2026-12-27, `arch-laptop` received the [shared palette](../desktop/theme/README.md#shared-runtime-palette)
+   and the repository Starship hook after a timestamped backup. With Noctalia
+   5.8.0, a wallpaper switch and restore reproduced the original JSON. One
+   running standalone Neovim process followed both changes, matching Normal
+   and StatusLine colors. The Starship body stayed intact. This does not
+   change the pinned editor or deploy the new template to `cachyos-desktop`.
 3. **Close the interaction and dependency gaps exposed by that milestone.**
    The LaTeX and local-AI capability contracts are now recorded; both remain
    optional until a concrete daily workflow selects one. The next implementation

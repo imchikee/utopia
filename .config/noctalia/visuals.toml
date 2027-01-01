@@ -21,6 +21,10 @@ builtin_ids = []
 enable_community_templates = false
 community_ids = []
 
+[theme.templates.user.utopia-palette]
+input_path = "templates/utopia/palette.json"
+output_path = "$XDG_CACHE_HOME/utopia/palette.json"
+
 [theme.templates.user.utopia-kitty]
 input_path = "templates/utopia/kitty.conf"
 output_path = "$XDG_CONFIG_HOME/kitty/themes/noctalia.conf"
